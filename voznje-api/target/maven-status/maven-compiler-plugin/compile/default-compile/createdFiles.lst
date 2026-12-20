@@ -1,0 +1,5 @@
+si\prodriver\api\model\Voznja.class
+si\prodriver\api\VoznjeVir.class
+si\prodriver\api\model\VoznjaInput.class
+si\prodriver\api\model\VoznjeStatistika.class
+si\prodriver\api\VoznjeApi.class
