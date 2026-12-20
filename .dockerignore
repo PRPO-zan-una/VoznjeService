@@ -1,0 +1,13 @@
+**
+!deployment/
+!deployment/**
+
+# Keep only the packaged Quarkus outputs needed by the Dockerfiles.
+!voznje-api/
+!voznje-api/target/
+!voznje-api/target/quarkus-app/
+!voznje-api/target/quarkus-app/**
+!voznje-api/target/*-runner
+!voznje-api/target/*-runner.jar
+!voznje-api/target/lib/
+!voznje-api/target/lib/**
