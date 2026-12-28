@@ -2,7 +2,7 @@
 package si.prodriver.services;
 
 import si.prodriver.persistence.entity.Voznja;
-import si.prodriver.persistence.VoznjeRepozitorij;
+import si.prodriver.persistence.repository.VoznjeRepozitorij;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
+import jakarta.transaction.Transactional;
 
 /**
  * Poslovna logika za upravljanje voženj.
@@ -19,12 +20,17 @@ import java.util.UUID;
 @ApplicationScoped
 public class VoznjeStoritev {
 
-    @Inject
-    VoznjeRepozitorij voznjeRepozitorij;
+    private final VoznjeRepozitorij voznjeRepozitorij;
+
+        @Inject
+        public VoznjeStoritev(VoznjeRepozitorij voznjeRepozitorij) {
+                this.voznjeRepozitorij = voznjeRepozitorij;
+        }
 
     /**
      * Shrani novo vožnjo.
      */
+    @Transactional
     public VoznjaZapis ustvariVoznjo(
             UUID uporabnikId,
             UUID avtoId,
