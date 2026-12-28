@@ -20,7 +20,7 @@ import jakarta.validation.Valid;
 
 
 @Path("/uporabnik/{uporabnikId}/avto/{avtoId}/voznje")
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaJAXRSSpecServerCodegen", date = "2026-12-20T13:45:50.621884500+01:00[Europe/Budapest]", comments = "Generator version: 7.26.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaJAXRSSpecServerCodegen", date = "2026-12-28T13:13:30.302287200+01:00[Europe/Ljubljana]", comments = "Generator version: 7.26.0")
 public interface VoznjeApi {
 
     @POST
@@ -34,12 +34,33 @@ public interface VoznjeApi {
 
 
     @GET
+    @Path("/razdalja")
+    @Produces({ "application/json" })
+    @ResponseStatus(200)
+    Long getPrevozenaRazdalja(@PathParam("uporabnikId") UUID uporabnikId
+,@PathParam("avtoId") UUID avtoId
+,@QueryParam("od") @NotNull   LocalDate od
+,@QueryParam("do")   LocalDate _do
+);
+
+
+    @GET
+    @Path("/{voznjaId}")
+    @Produces({ "application/json" })
+    @ResponseStatus(200)
+    Voznja getVoznja(@PathParam("uporabnikId") UUID uporabnikId
+,@PathParam("avtoId") UUID avtoId
+,@PathParam("voznjaId") UUID voznjaId
+);
+
+
+    @GET
     @Produces({ "application/json" })
     @ResponseStatus(200)
     VoznjeStatistika getVoznjeStatistika(@PathParam("uporabnikId") UUID uporabnikId
 ,@PathParam("avtoId") UUID avtoId
-,@QueryParam("od")   LocalDate od
-,@QueryParam("do")   LocalDate _do
+,@QueryParam("od") @NotNull   LocalDate od
+,@QueryParam("do") @NotNull   LocalDate _do
 );
 
 }

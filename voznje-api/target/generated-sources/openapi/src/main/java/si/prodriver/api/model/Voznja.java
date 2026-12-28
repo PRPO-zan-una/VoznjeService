@@ -1,6 +1,5 @@
 package si.prodriver.api.model;
 
-import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import jakarta.validation.constraints.*;
@@ -15,22 +14,24 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 
 
 @JsonTypeName("Voznja")
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaJAXRSSpecServerCodegen", date = "2026-12-20T13:45:50.621884500+01:00[Europe/Budapest]", comments = "Generator version: 7.26.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaJAXRSSpecServerCodegen", date = "2026-12-28T13:13:30.302287200+01:00[Europe/Ljubljana]", comments = "Generator version: 7.26.0")
 public class Voznja   {
   private Long prevozenaRazdalja;
   private Double povprecnaHitrost;
   private Double povprecnaPoraba;
-  private OffsetDateTime cas;
-  private LocalDate datum;
-  private UUID avtoId;
-  private UUID uporabnikId;
+  private OffsetDateTime zacetekVoznje;
+  private OffsetDateTime konecVoznje;
   private UUID id;
+  private UUID uporabnikId;
+  private UUID avtoId;
+  private Long trajanjeVoznje;
 
   public Voznja() {
   }
 
   /**
-   * Distance travelled
+   * Prevožena razdalja v metrih
+   * minimum: 0
    **/
   public Voznja prevozenaRazdalja(Long prevozenaRazdalja) {
     this.prevozenaRazdalja = prevozenaRazdalja;
@@ -39,7 +40,7 @@ public class Voznja   {
 
   
   @JsonProperty(required = true, value = "prevozena_razdalja")
-  @NotNull public Long getPrevozenaRazdalja() {
+  @NotNull  @Min(0L)public Long getPrevozenaRazdalja() {
     return prevozenaRazdalja;
   }
 
@@ -49,7 +50,8 @@ public class Voznja   {
   }
 
   /**
-   * Average speed
+   * Povprečna hitrost v km/h
+   * minimum: 0
    **/
   public Voznja povprecnaHitrost(Double povprecnaHitrost) {
     this.povprecnaHitrost = povprecnaHitrost;
@@ -58,7 +60,7 @@ public class Voznja   {
 
   
   @JsonProperty(required = true, value = "povprecna_hitrost")
-  @NotNull public Double getPovprecnaHitrost() {
+  @NotNull  @DecimalMin("0")public Double getPovprecnaHitrost() {
     return povprecnaHitrost;
   }
 
@@ -68,7 +70,8 @@ public class Voznja   {
   }
 
   /**
-   * Average fuel consumption
+   * Povprečna poraba goriva v litrih na 100 km
+   * minimum: 0
    **/
   public Voznja povprecnaPoraba(Double povprecnaPoraba) {
     this.povprecnaPoraba = povprecnaPoraba;
@@ -77,7 +80,7 @@ public class Voznja   {
 
   
   @JsonProperty(required = true, value = "povprecna_poraba")
-  @NotNull public Double getPovprecnaPoraba() {
+  @NotNull  @DecimalMin("0")public Double getPovprecnaPoraba() {
     return povprecnaPoraba;
   }
 
@@ -87,60 +90,64 @@ public class Voznja   {
   }
 
   /**
+   * Datum in čas začetka vožnje
    **/
-  public Voznja cas(OffsetDateTime cas) {
-    this.cas = cas;
+  public Voznja zacetekVoznje(OffsetDateTime zacetekVoznje) {
+    this.zacetekVoznje = zacetekVoznje;
     return this;
   }
 
   
-  @JsonProperty(required = true, value = "cas")
-  @NotNull public OffsetDateTime getCas() {
-    return cas;
+  @JsonProperty(required = true, value = "zacetek_voznje")
+  @NotNull public OffsetDateTime getZacetekVoznje() {
+    return zacetekVoznje;
   }
 
-  @JsonProperty(required = true, value = "cas")
-  public void setCas(OffsetDateTime cas) {
-    this.cas = cas;
+  @JsonProperty(required = true, value = "zacetek_voznje")
+  public void setZacetekVoznje(OffsetDateTime zacetekVoznje) {
+    this.zacetekVoznje = zacetekVoznje;
   }
 
   /**
+   * Datum in čas konca vožnje
    **/
-  public Voznja datum(LocalDate datum) {
-    this.datum = datum;
+  public Voznja konecVoznje(OffsetDateTime konecVoznje) {
+    this.konecVoznje = konecVoznje;
     return this;
   }
 
   
-  @JsonProperty(required = true, value = "datum")
-  @NotNull public LocalDate getDatum() {
-    return datum;
+  @JsonProperty(required = true, value = "konec_voznje")
+  @NotNull public OffsetDateTime getKonecVoznje() {
+    return konecVoznje;
   }
 
-  @JsonProperty(required = true, value = "datum")
-  public void setDatum(LocalDate datum) {
-    this.datum = datum;
+  @JsonProperty(required = true, value = "konec_voznje")
+  public void setKonecVoznje(OffsetDateTime konecVoznje) {
+    this.konecVoznje = konecVoznje;
   }
 
   /**
+   * ID vožnje
    **/
-  public Voznja avtoId(UUID avtoId) {
-    this.avtoId = avtoId;
+  public Voznja id(UUID id) {
+    this.id = id;
     return this;
   }
 
   
-  @JsonProperty(required = true, value = "avto_id")
-  @NotNull public UUID getAvtoId() {
-    return avtoId;
+  @JsonProperty(required = true, value = "id")
+  @NotNull public UUID getId() {
+    return id;
   }
 
-  @JsonProperty(required = true, value = "avto_id")
-  public void setAvtoId(UUID avtoId) {
-    this.avtoId = avtoId;
+  @JsonProperty(required = true, value = "id")
+  public void setId(UUID id) {
+    this.id = id;
   }
 
   /**
+   * ID uporabnika
    **/
   public Voznja uporabnikId(UUID uporabnikId) {
     this.uporabnikId = uporabnikId;
@@ -159,21 +166,41 @@ public class Voznja   {
   }
 
   /**
+   * ID avtomobila
    **/
-  public Voznja id(UUID id) {
-    this.id = id;
+  public Voznja avtoId(UUID avtoId) {
+    this.avtoId = avtoId;
     return this;
   }
 
   
-  @JsonProperty(required = true, value = "id")
-  @NotNull public UUID getId() {
-    return id;
+  @JsonProperty(required = true, value = "avto_id")
+  @NotNull public UUID getAvtoId() {
+    return avtoId;
   }
 
-  @JsonProperty(required = true, value = "id")
-  public void setId(UUID id) {
-    this.id = id;
+  @JsonProperty(required = true, value = "avto_id")
+  public void setAvtoId(UUID avtoId) {
+    this.avtoId = avtoId;
+  }
+
+  /**
+   * Trajanje vožnje v sekundah
+   **/
+  public Voznja trajanjeVoznje(Long trajanjeVoznje) {
+    this.trajanjeVoznje = trajanjeVoznje;
+    return this;
+  }
+
+  
+  @JsonProperty(required = true, value = "trajanje_voznje")
+  @NotNull public Long getTrajanjeVoznje() {
+    return trajanjeVoznje;
+  }
+
+  @JsonProperty(required = true, value = "trajanje_voznje")
+  public void setTrajanjeVoznje(Long trajanjeVoznje) {
+    this.trajanjeVoznje = trajanjeVoznje;
   }
 
 
@@ -189,16 +216,17 @@ public class Voznja   {
     return Objects.equals(this.prevozenaRazdalja, voznja.prevozenaRazdalja) &&
         Objects.equals(this.povprecnaHitrost, voznja.povprecnaHitrost) &&
         Objects.equals(this.povprecnaPoraba, voznja.povprecnaPoraba) &&
-        Objects.equals(this.cas, voznja.cas) &&
-        Objects.equals(this.datum, voznja.datum) &&
-        Objects.equals(this.avtoId, voznja.avtoId) &&
+        Objects.equals(this.zacetekVoznje, voznja.zacetekVoznje) &&
+        Objects.equals(this.konecVoznje, voznja.konecVoznje) &&
+        Objects.equals(this.id, voznja.id) &&
         Objects.equals(this.uporabnikId, voznja.uporabnikId) &&
-        Objects.equals(this.id, voznja.id);
+        Objects.equals(this.avtoId, voznja.avtoId) &&
+        Objects.equals(this.trajanjeVoznje, voznja.trajanjeVoznje);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(prevozenaRazdalja, povprecnaHitrost, povprecnaPoraba, cas, datum, avtoId, uporabnikId, id);
+    return Objects.hash(prevozenaRazdalja, povprecnaHitrost, povprecnaPoraba, zacetekVoznje, konecVoznje, id, uporabnikId, avtoId, trajanjeVoznje);
   }
 
   @Override
@@ -209,11 +237,12 @@ public class Voznja   {
     sb.append("    prevozenaRazdalja: ").append(toIndentedString(prevozenaRazdalja)).append("\n");
     sb.append("    povprecnaHitrost: ").append(toIndentedString(povprecnaHitrost)).append("\n");
     sb.append("    povprecnaPoraba: ").append(toIndentedString(povprecnaPoraba)).append("\n");
-    sb.append("    cas: ").append(toIndentedString(cas)).append("\n");
-    sb.append("    datum: ").append(toIndentedString(datum)).append("\n");
-    sb.append("    avtoId: ").append(toIndentedString(avtoId)).append("\n");
-    sb.append("    uporabnikId: ").append(toIndentedString(uporabnikId)).append("\n");
+    sb.append("    zacetekVoznje: ").append(toIndentedString(zacetekVoznje)).append("\n");
+    sb.append("    konecVoznje: ").append(toIndentedString(konecVoznje)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    uporabnikId: ").append(toIndentedString(uporabnikId)).append("\n");
+    sb.append("    avtoId: ").append(toIndentedString(avtoId)).append("\n");
+    sb.append("    trajanjeVoznje: ").append(toIndentedString(trajanjeVoznje)).append("\n");
     sb.append("}");
     return sb.toString();
   }
