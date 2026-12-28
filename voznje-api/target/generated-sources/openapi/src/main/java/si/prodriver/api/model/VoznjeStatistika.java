@@ -16,18 +16,21 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 
 
 @JsonTypeName("VoznjeStatistika")
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaJAXRSSpecServerCodegen", date = "2026-12-20T13:45:50.621884500+01:00[Europe/Budapest]", comments = "Generator version: 7.26.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaJAXRSSpecServerCodegen", date = "2026-12-28T13:13:30.302287200+01:00[Europe/Ljubljana]", comments = "Generator version: 7.26.0")
 public class VoznjeStatistika   {
   private Integer steviloVoznj;
   private Long skupnaRazdalja;
+  private Long skupniCasVoznje;
   private Double povprecnaHitrost;
   private Double povprecnaPoraba;
+  private Double skupnaPorabaGoriva;
   private List<@Valid Voznja> voznje = new ArrayList<>();
 
   public VoznjeStatistika() {
   }
 
   /**
+   * Število voženj v obdobju
    **/
   public VoznjeStatistika steviloVoznj(Integer steviloVoznj) {
     this.steviloVoznj = steviloVoznj;
@@ -35,17 +38,18 @@ public class VoznjeStatistika   {
   }
 
   
-  @JsonProperty("stevilo_voznj")
-  public Integer getSteviloVoznj() {
+  @JsonProperty(required = true, value = "stevilo_voznj")
+  @NotNull public Integer getSteviloVoznj() {
     return steviloVoznj;
   }
 
-  @JsonProperty("stevilo_voznj")
+  @JsonProperty(required = true, value = "stevilo_voznj")
   public void setSteviloVoznj(Integer steviloVoznj) {
     this.steviloVoznj = steviloVoznj;
   }
 
   /**
+   * Skupna razdalja v metrih
    **/
   public VoznjeStatistika skupnaRazdalja(Long skupnaRazdalja) {
     this.skupnaRazdalja = skupnaRazdalja;
@@ -53,17 +57,37 @@ public class VoznjeStatistika   {
   }
 
   
-  @JsonProperty("skupna_razdalja")
-  public Long getSkupnaRazdalja() {
+  @JsonProperty(required = true, value = "skupna_razdalja")
+  @NotNull public Long getSkupnaRazdalja() {
     return skupnaRazdalja;
   }
 
-  @JsonProperty("skupna_razdalja")
+  @JsonProperty(required = true, value = "skupna_razdalja")
   public void setSkupnaRazdalja(Long skupnaRazdalja) {
     this.skupnaRazdalja = skupnaRazdalja;
   }
 
   /**
+   * Skupni čas vožnje v sekundah
+   **/
+  public VoznjeStatistika skupniCasVoznje(Long skupniCasVoznje) {
+    this.skupniCasVoznje = skupniCasVoznje;
+    return this;
+  }
+
+  
+  @JsonProperty(required = true, value = "skupni_cas_voznje")
+  @NotNull public Long getSkupniCasVoznje() {
+    return skupniCasVoznje;
+  }
+
+  @JsonProperty(required = true, value = "skupni_cas_voznje")
+  public void setSkupniCasVoznje(Long skupniCasVoznje) {
+    this.skupniCasVoznje = skupniCasVoznje;
+  }
+
+  /**
+   * Skupna povprečna hitrost v km/h
    **/
   public VoznjeStatistika povprecnaHitrost(Double povprecnaHitrost) {
     this.povprecnaHitrost = povprecnaHitrost;
@@ -71,17 +95,18 @@ public class VoznjeStatistika   {
   }
 
   
-  @JsonProperty("povprecna_hitrost")
-  public Double getPovprecnaHitrost() {
+  @JsonProperty(required = true, value = "povprecna_hitrost")
+  @NotNull public Double getPovprecnaHitrost() {
     return povprecnaHitrost;
   }
 
-  @JsonProperty("povprecna_hitrost")
+  @JsonProperty(required = true, value = "povprecna_hitrost")
   public void setPovprecnaHitrost(Double povprecnaHitrost) {
     this.povprecnaHitrost = povprecnaHitrost;
   }
 
   /**
+   * Utežena povprečna poraba v l/100 km
    **/
   public VoznjeStatistika povprecnaPoraba(Double povprecnaPoraba) {
     this.povprecnaPoraba = povprecnaPoraba;
@@ -89,17 +114,37 @@ public class VoznjeStatistika   {
   }
 
   
-  @JsonProperty("povprecna_poraba")
-  public Double getPovprecnaPoraba() {
+  @JsonProperty(required = true, value = "povprecna_poraba")
+  @NotNull public Double getPovprecnaPoraba() {
     return povprecnaPoraba;
   }
 
-  @JsonProperty("povprecna_poraba")
+  @JsonProperty(required = true, value = "povprecna_poraba")
   public void setPovprecnaPoraba(Double povprecnaPoraba) {
     this.povprecnaPoraba = povprecnaPoraba;
   }
 
   /**
+   * Ocenjena skupna poraba goriva v litrih
+   **/
+  public VoznjeStatistika skupnaPorabaGoriva(Double skupnaPorabaGoriva) {
+    this.skupnaPorabaGoriva = skupnaPorabaGoriva;
+    return this;
+  }
+
+  
+  @JsonProperty(required = true, value = "skupna_poraba_goriva")
+  @NotNull public Double getSkupnaPorabaGoriva() {
+    return skupnaPorabaGoriva;
+  }
+
+  @JsonProperty(required = true, value = "skupna_poraba_goriva")
+  public void setSkupnaPorabaGoriva(Double skupnaPorabaGoriva) {
+    this.skupnaPorabaGoriva = skupnaPorabaGoriva;
+  }
+
+  /**
+   * Seznam posameznih voženj v obdobju
    **/
   public VoznjeStatistika voznje(List<@Valid Voznja> voznje) {
     this.voznje = voznje;
@@ -107,12 +152,12 @@ public class VoznjeStatistika   {
   }
 
   
-  @JsonProperty("voznje")
-  public List<@Valid Voznja> getVoznje() {
+  @JsonProperty(required = true, value = "voznje")
+  @NotNull public List<@Valid Voznja> getVoznje() {
     return voznje;
   }
 
-  @JsonProperty("voznje")
+  @JsonProperty(required = true, value = "voznje")
   public void setVoznje(List<@Valid Voznja> voznje) {
     this.voznje = voznje;
   }
@@ -145,14 +190,16 @@ public class VoznjeStatistika   {
     VoznjeStatistika voznjeStatistika = (VoznjeStatistika) o;
     return Objects.equals(this.steviloVoznj, voznjeStatistika.steviloVoznj) &&
         Objects.equals(this.skupnaRazdalja, voznjeStatistika.skupnaRazdalja) &&
+        Objects.equals(this.skupniCasVoznje, voznjeStatistika.skupniCasVoznje) &&
         Objects.equals(this.povprecnaHitrost, voznjeStatistika.povprecnaHitrost) &&
         Objects.equals(this.povprecnaPoraba, voznjeStatistika.povprecnaPoraba) &&
+        Objects.equals(this.skupnaPorabaGoriva, voznjeStatistika.skupnaPorabaGoriva) &&
         Objects.equals(this.voznje, voznjeStatistika.voznje);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(steviloVoznj, skupnaRazdalja, povprecnaHitrost, povprecnaPoraba, voznje);
+    return Objects.hash(steviloVoznj, skupnaRazdalja, skupniCasVoznje, povprecnaHitrost, povprecnaPoraba, skupnaPorabaGoriva, voznje);
   }
 
   @Override
@@ -162,8 +209,10 @@ public class VoznjeStatistika   {
     
     sb.append("    steviloVoznj: ").append(toIndentedString(steviloVoznj)).append("\n");
     sb.append("    skupnaRazdalja: ").append(toIndentedString(skupnaRazdalja)).append("\n");
+    sb.append("    skupniCasVoznje: ").append(toIndentedString(skupniCasVoznje)).append("\n");
     sb.append("    povprecnaHitrost: ").append(toIndentedString(povprecnaHitrost)).append("\n");
     sb.append("    povprecnaPoraba: ").append(toIndentedString(povprecnaPoraba)).append("\n");
+    sb.append("    skupnaPorabaGoriva: ").append(toIndentedString(skupnaPorabaGoriva)).append("\n");
     sb.append("    voznje: ").append(toIndentedString(voznje)).append("\n");
     sb.append("}");
     return sb.toString();

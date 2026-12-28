@@ -1,19 +1,23 @@
 openapi: "3.0.3"
+
 info:
   title: "Voznje Service API"
-  description: "Sprejem podatkov o vožnjah iz naprave in prikaz statistike."
+  description: "Sprejem podatkov o vožnjah in izračun statistike voženj."
   version: "1.0.0"
+
 servers:
   - url: "http://localhost:8081/api/v1"
 
 paths:
+
   /uporabnik/{uporabnikId}/avto/{avtoId}/voznje:
     parameters:
       - $ref: '#/components/parameters/UporabnikId'
       - $ref: '#/components/parameters/AvtoId'
+
     post:
       tags: [Voznje]
-      summary: Posiljanje podatkov o voznjah
+      summary: Shrani zaključeno vožnjo
       operationId: createVoznja
       requestBody:
         required: true
@@ -23,133 +27,266 @@ paths:
               $ref: '#/components/schemas/VoznjaInput'
       responses:
         '201':
-          description: Journey stored
+          description: Vožnja je bila uspešno shranjena
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Voznja'
         '400':
-          description: Invalid input
+          description: Neveljavni podatki vožnje
         '404':
-          description: User or car not found
+          description: Uporabnik ali avtomobil ne obstaja
+
     get:
       tags: [Voznje]
-      summary: Branje seznam vozenj
+      summary: Pridobi statistiko voženj za obdobje
       operationId: getVoznjeStatistika
       parameters:
         - name: od
           in: query
+          required: true
+          description: Začetni datum obdobja, vključno s tem datumom
           schema:
             type: string
             format: date
+          example: "2026-12-01"
+
         - name: do
           in: query
+          required: true
+          description: Končni datum obdobja, vključno s tem datumom
           schema:
             type: string
             format: date
+          example: "2026-12-07"
+
       responses:
         '200':
-          description: Statistika voznj
+          description: Statistika voženj za izbrano obdobje
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/VoznjeStatistika'
+        '400':
+          description: Neveljavno časovno obdobje
         '404':
-          description: User or car not found
+          description: Uporabnik ali avtomobil ne obstaja
+
+  /uporabnik/{uporabnikId}/avto/{avtoId}/voznje/{voznjaId}:
+    parameters:
+      - $ref: '#/components/parameters/UporabnikId'
+      - $ref: '#/components/parameters/AvtoId'
+      - name: voznjaId
+        in: path
+        required: true
+        description: ID posamezne vožnje
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags: [Voznje]
+      summary: Pridobi posamezno vožnjo
+      operationId: getVoznja
+      responses:
+        '200':
+          description: Podatki posamezne vožnje
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Voznja'
+        '404':
+          description: Vožnja, uporabnik ali avtomobil ne obstaja
+
+  /uporabnik/{uporabnikId}/avto/{avtoId}/voznje/razdalja:
+    parameters:
+      - $ref: '#/components/parameters/UporabnikId'
+      - $ref: '#/components/parameters/AvtoId'
+
+    get:
+      tags: [Voznje]
+      summary: Izračuna prevoženo razdaljo od določenega datuma
+      operationId: getPrevozenaRazdalja
+      parameters:
+        - name: od
+          in: query
+          required: true
+          description: Datum, od katerega se sešteva prevožena razdalja
+          schema:
+            type: string
+            format: date
+          example: "2026-11-15"
+
+        - name: do
+          in: query
+          required: false
+          description: Končni datum; če ni podan, se uporabi trenutni datum
+          schema:
+            type: string
+            format: date
+          example: "2026-12-28"
+
+      responses:
+        '200':
+          description: Skupna prevožena razdalja v metrih
+          content:
+            application/json:
+              schema:
+                type: integer
+                format: int64
+                example: 125000
+        '400':
+          description: Neveljavno časovno obdobje
+        '404':
+          description: Uporabnik ali avtomobil ne obstaja
 
 components:
+
   parameters:
     UporabnikId:
       name: uporabnikId
       in: path
       required: true
-      description: User ID
+      description: ID uporabnika
       schema:
         type: string
         format: uuid
+
     AvtoId:
       name: avtoId
       in: path
       required: true
-      description: Car ID
+      description: ID avtomobila
       schema:
         type: string
         format: uuid
 
   schemas:
+
     VoznjaInput:
       type: object
       required:
         - prevozena_razdalja
         - povprecna_hitrost
         - povprecna_poraba
-        - cas
-        - datum
-        - avto_id
-        - uporabnik_id
+        - zacetek_voznje
+        - konec_voznje
+
       properties:
         prevozena_razdalja:
           type: integer
           format: int64
-          description: Distance travelled
+          minimum: 0
+          description: Prevožena razdalja v metrih
           example: 12400
+
         povprecna_hitrost:
           type: number
           format: double
-          description: Average speed
+          minimum: 0
+          description: Povprečna hitrost v km/h
           example: 38.5
+
         povprecna_poraba:
           type: number
           format: double
-          description: Average fuel consumption
+          minimum: 0
+          description: Povprečna poraba goriva v litrih na 100 km
           example: 6.8
-        cas:
+
+        zacetek_voznje:
           type: string
           format: date-time
-          example: '2026-11-03T12:36:00Z'
-        datum:
+          description: Datum in čas začetka vožnje
+          example: "2026-12-28T08:15:00+01:00"
+
+        konec_voznje:
           type: string
-          format: date
-          example: '2026-11-03'
-        avto_id:
-          type: string
-          format: uuid
-          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
-        uporabnik_id:
-          type: string
-          format: uuid
-          example: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+          format: date-time
+          description: Datum in čas konca vožnje
+          example: "2026-12-28T08:50:00+01:00"
 
     Voznja:
       allOf:
         - $ref: '#/components/schemas/VoznjaInput'
         - type: object
-          required: [id]
+          required:
+            - id
+            - uporabnik_id
+            - avto_id
+            - trajanje_voznje
+
           properties:
             id:
               type: string
               format: uuid
-              example: 9b2f1c3e-6a4d-4e8b-8c1a-2d5e7f9a0b1c
+              description: ID vožnje
+
+            uporabnik_id:
+              type: string
+              format: uuid
+              description: ID uporabnika
+
+            avto_id:
+              type: string
+              format: uuid
+              description: ID avtomobila
+
+            trajanje_voznje:
+              type: integer
+              format: int64
+              description: Trajanje vožnje v sekundah
+              example: 2100
 
     VoznjeStatistika:
       type: object
+      required:
+        - stevilo_voznj
+        - skupna_razdalja
+        - skupni_cas_voznje
+        - povprecna_hitrost
+        - povprecna_poraba
+        - skupna_poraba_goriva
+        - voznje
+
       properties:
         stevilo_voznj:
           type: integer
+          description: Število voženj v obdobju
           example: 25
+
         skupna_razdalja:
           type: integer
           format: int64
+          description: Skupna razdalja v metrih
           example: 310500
+
+        skupni_cas_voznje:
+          type: integer
+          format: int64
+          description: Skupni čas vožnje v sekundah
+          example: 36000
+
         povprecna_hitrost:
           type: number
           format: double
+          description: Skupna povprečna hitrost v km/h
           example: 41.2
+
         povprecna_poraba:
           type: number
           format: double
+          description: Utežena povprečna poraba v l/100 km
           example: 7.1
+
+        skupna_poraba_goriva:
+          type: number
+          format: double
+          description: Ocenjena skupna poraba goriva v litrih
+          example: 22.05
+
         voznje:
           type: array
+          description: Seznam posameznih voženj v obdobju
           items:
             $ref: '#/components/schemas/Voznja'
