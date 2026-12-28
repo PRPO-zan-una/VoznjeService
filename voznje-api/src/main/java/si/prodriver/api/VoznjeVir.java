@@ -24,8 +24,12 @@ import java.util.List;
 @ApplicationScoped
 public class VoznjeVir implements VoznjeApi {
 
-    @Inject
-    VoznjeStoritev voznjeStoritev;
+    private final VoznjeStoritev voznjeStoritev;
+
+        @Inject
+        public VoznjeVir(VoznjeStoritev voznjeStoritev) {
+                this.voznjeStoritev = voznjeStoritev;
+        }
 
     /**
      * Vrne statistiko voženj za izbrano obdobje.
