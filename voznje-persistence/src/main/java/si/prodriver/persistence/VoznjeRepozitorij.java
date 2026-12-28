@@ -1,43 +1,30 @@
-package si.prodriver.persistence;
 
-import jakarta.enterprise.context.ApplicationScoped;
+package si.prodriver.persistence;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Začasni repozitorij za shranjevanje voženj v pomnilnik.
- */
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
+
+import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
+import si.prodriver.persistence.entity.Voznja;
+
 @ApplicationScoped
-public class VoznjeRepozitorij {
+public class VoznjeRepozitorij implements PanacheRepositoryBase<Voznja, UUID> {
 
-    private final ConcurrentHashMap<UUID, VoznjaPodatki> voznje =
-            new ConcurrentHashMap<>();
-
-    /**
-     * Shrani novo vožnjo.
-     */
-    public VoznjaPodatki shrani(VoznjaPodatki voznja) {
-        voznje.put(voznja.getId(), voznja);
+    @Transactional
+    public Voznja shrani(Voznja voznja) {
+        persist(voznja);
         return voznja;
     }
 
-    /**
-     * Poišče vožnjo po njenem ID-ju.
-     */
-    public Optional<VoznjaPodatki> najdiPoId(UUID voznjaId) {
-        return Optional.ofNullable(voznje.get(voznjaId));
+    public Optional<Voznja> najdiPoId(UUID voznjaId) {
+        return findByIdOptional(voznjaId);
     }
 
-    /**
-     * Vrne vse vožnje določenega avtomobila.
-     */
-    public List<VoznjaPodatki> najdiVseZaAvto(UUID avtoId) {
-        return voznje.values()
-                .stream()
-                .filter(voznja -> voznja.getAvtoId().equals(avtoId))
-                .toList();
+    public List<Voznja> najdiVseZaAvto(UUID avtoId) {
+        return find("avtoId", avtoId).list();
     }
 }
