@@ -1,0 +1,78 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-voznja
+      author: prodriver
+      changes:
+        - createTable:
+            tableName: voznja
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_voznja
+                    nullable: false
+
+              - column:
+                  name: uporabnik_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: avto_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: prevozena_razdalja
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: povprecna_hitrost
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: povprecna_poraba
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: zacetek_voznje
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: konec_voznje
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: trajanje_voznje
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - createIndex:
+            tableName: voznja
+            indexName: idx_voznja_avto_id
+            columns:
+              - column:
+                  name: avto_id
+
+        - createIndex:
+            tableName: voznja
+            indexName: idx_voznja_uporabnik_id
+            columns:
+              - column:
+                  name: uporabnik_id

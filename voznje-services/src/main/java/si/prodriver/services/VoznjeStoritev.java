@@ -1,14 +1,18 @@
+
 package si.prodriver.services;
 
-import si.prodriver.persistence.VoznjaPodatki;
+import si.prodriver.persistence.entity.Voznja;
 import si.prodriver.persistence.VoznjeRepozitorij;
+
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
 import java.time.Duration;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
+
 /**
  * Poslovna logika za upravljanje voženj.
  */
@@ -27,34 +31,33 @@ public class VoznjeStoritev {
             Long prevozenaRazdalja,
             Double povprecnaHitrost,
             Double povprecnaPoraba,
-            java.time.OffsetDateTime zacetekVoznje,
-            java.time.OffsetDateTime konecVoznje) {
+            OffsetDateTime zacetekVoznje,
+            OffsetDateTime konecVoznje) {
 
         preveriPodatkeVoznje(
-            prevozenaRazdalja,
-            povprecnaHitrost,
-            povprecnaPoraba,
-            zacetekVoznje,
-            konecVoznje
+                prevozenaRazdalja,
+                povprecnaHitrost,
+                povprecnaPoraba,
+                zacetekVoznje,
+                konecVoznje
         );
 
-        VoznjaPodatki podatki = new VoznjaPodatki();
+        Voznja podatki = new Voznja();
 
-        podatki.setId(UUID.randomUUID());
-        podatki.setUporabnikId(uporabnikId);
-        podatki.setAvtoId(avtoId);
-        podatki.setPrevozenaRazdalja(prevozenaRazdalja);
-        podatki.setPovprecnaHitrost(povprecnaHitrost);
-        podatki.setPovprecnaPoraba(povprecnaPoraba);
-        podatki.setZacetekVoznje(zacetekVoznje);
-        podatki.setKonecVoznje(konecVoznje);
+        podatki.uporabnikId = uporabnikId;
+        podatki.avtoId = avtoId;
+        podatki.prevozenaRazdalja = prevozenaRazdalja;
+        podatki.povprecnaHitrost = povprecnaHitrost;
+        podatki.povprecnaPoraba = povprecnaPoraba;
+        podatki.zacetekVoznje = zacetekVoznje;
+        podatki.konecVoznje = konecVoznje;
 
         long trajanje = Duration.between(
                 zacetekVoznje,
                 konecVoznje
         ).getSeconds();
 
-        podatki.setTrajanjeVoznje(trajanje);
+        podatki.trajanjeVoznje = trajanje;
 
         voznjeRepozitorij.shrani(podatki);
 
@@ -69,7 +72,7 @@ public class VoznjeStoritev {
             UUID avtoId,
             UUID voznjaId) {
 
-        VoznjaPodatki podatki = voznjeRepozitorij.najdiPoId(voznjaId)
+        Voznja podatki = voznjeRepozitorij.najdiPoId(voznjaId)
                 .orElseThrow(() -> new VoznjaNeObstajaException(
                         "Vožnja ne obstaja."
                 ));
@@ -86,7 +89,7 @@ public class VoznjeStoritev {
 
         return voznjeRepozitorij.najdiVseZaAvto(avtoId)
                 .stream()
-                .filter(voznja -> voznja.getUporabnikId().equals(uporabnikId))
+                .filter(voznja -> voznja.uporabnikId.equals(uporabnikId))
                 .map(this::pretvoriVZapis)
                 .toList();
     }
@@ -95,12 +98,12 @@ public class VoznjeStoritev {
      * Preveri, ali vožnja pripada podanemu uporabniku in avtomobilu.
      */
     private void preveriLastnistvo(
-            VoznjaPodatki voznja,
+            Voznja voznja,
             UUID uporabnikId,
             UUID avtoId) {
 
-        if (!voznja.getUporabnikId().equals(uporabnikId)
-                || !voznja.getAvtoId().equals(avtoId)) {
+        if (!voznja.uporabnikId.equals(uporabnikId)
+                || !voznja.avtoId.equals(avtoId)) {
 
             throw new VoznjaNeObstajaException(
                     "Vožnja ne obstaja."
@@ -111,19 +114,19 @@ public class VoznjeStoritev {
     /**
      * Pretvori podatke iz persistence modula v notranji zapis.
      */
-    private VoznjaZapis pretvoriVZapis(VoznjaPodatki podatki) {
+    private VoznjaZapis pretvoriVZapis(Voznja podatki) {
 
         VoznjaZapis zapis = new VoznjaZapis();
 
-        zapis.setId(podatki.getId());
-        zapis.setUporabnikId(podatki.getUporabnikId());
-        zapis.setAvtoId(podatki.getAvtoId());
-        zapis.setPrevozenaRazdalja(podatki.getPrevozenaRazdalja());
-        zapis.setPovprecnaHitrost(podatki.getPovprecnaHitrost());
-        zapis.setPovprecnaPoraba(podatki.getPovprecnaPoraba());
-        zapis.setZacetekVoznje(podatki.getZacetekVoznje());
-        zapis.setKonecVoznje(podatki.getKonecVoznje());
-        zapis.setTrajanjeVoznje(podatki.getTrajanjeVoznje());
+        zapis.setId(podatki.id);
+        zapis.setUporabnikId(podatki.uporabnikId);
+        zapis.setAvtoId(podatki.avtoId);
+        zapis.setPrevozenaRazdalja(podatki.prevozenaRazdalja);
+        zapis.setPovprecnaHitrost(podatki.povprecnaHitrost);
+        zapis.setPovprecnaPoraba(podatki.povprecnaPoraba);
+        zapis.setZacetekVoznje(podatki.zacetekVoznje);
+        zapis.setKonecVoznje(podatki.konecVoznje);
+        zapis.setTrajanjeVoznje(podatki.trajanjeVoznje);
 
         return zapis;
     }
@@ -135,8 +138,8 @@ public class VoznjeStoritev {
             Long prevozenaRazdalja,
             Double povprecnaHitrost,
             Double povprecnaPoraba,
-            java.time.OffsetDateTime zacetekVoznje,
-            java.time.OffsetDateTime konecVoznje) {
+            OffsetDateTime zacetekVoznje,
+            OffsetDateTime konecVoznje) {
 
         if (prevozenaRazdalja == null || prevozenaRazdalja <= 0) {
             throw new NeveljavnaVoznjaException(
@@ -174,7 +177,7 @@ public class VoznjeStoritev {
             );
         }
 
-        long trajanje = java.time.Duration.between(
+        long trajanje = Duration.between(
                 zacetekVoznje,
                 konecVoznje
         ).getSeconds();
@@ -265,9 +268,9 @@ public class VoznjeStoritev {
     }
 
     /**
-    * Izračuna skupno prevoženo razdaljo v izbranem obdobju.
-    * Če končni datum ni podan, uporabi trenutni datum.
-    */
+     * Izračuna skupno prevoženo razdaljo v izbranem obdobju.
+     * Če končni datum ni podan, uporabi trenutni datum.
+     */
     public Long izracunajPrevozenaRazdalja(
             UUID uporabnikId,
             UUID avtoId,

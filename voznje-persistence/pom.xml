@@ -14,8 +14,13 @@
     <artifactId>voznje-persistence</artifactId>
 
     <dependencies>
-        <!-- The source project does not define a database or ORM implementation.
-             These APIs provide a starting point for persistence classes. -->
+
+        <!-- Hibernate ORM + Panache za delo s podatkovno bazo -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-hibernate-orm-panache</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>jakarta.persistence</groupId>
             <artifactId>jakarta.persistence-api</artifactId>
@@ -37,6 +42,9 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
+
+
+
     </dependencies>
 
     <build>
