@@ -3,6 +3,7 @@ databaseChangeLog:
   - changeSet:
       id: 001-create-voznja
       author: prodriver
+      logicalFilePath: db/changelog/001-create-voznja.yaml
       changes:
         - createTable:
             tableName: voznja
@@ -76,3 +77,4 @@ databaseChangeLog:
             columns:
               - column:
                   name: uporabnik_id
+
